@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Exchange Rate API - RSKWORLD.IN</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-header bg-primary text-white">
+                        <h2 class="text-center mb-0">
+                            <i class="fas fa-money-bill-wave me-2"></i>
+                            Currency Exchange Rate API
+                        </h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Real-time currency conversion and historical exchange rate data retrieval.
+                        </div>
+                        
+                        <div class="converter-container p-4 border rounded">
+                            <div class="row g-3">
+                                <div class="col-md-5">
+                                    <label class="form-label">Amount</label>
+                                    <div class="input-group">
+                                        <input type="number" id="amount" class="form-control" value="1" min="0.01" step="0.01">
+                                    </div>
+                                </div>
+                                
+                                <div class="col-md-3">
+                                    <label class="form-label">From</label>
+                                    <select id="from-currency" class="form-select">
+                                        <option value="USD">USD - US Dollar</option>
+                                        <option value="EUR">EUR - Euro</option>
+                                        <option value="GBP">GBP - British Pound</option>
+                                        <option value="JPY">JPY - Japanese Yen</option>
+                                        <option value="AUD">AUD - Australian Dollar</option>
+                                        <option value="CAD">CAD - Canadian Dollar</option>
+                                        <option value="CHF">CHF - Swiss Franc</option>
+                                        <option value="CNY">CNY - Chinese Yuan</option>
+                                        <option value="INR">INR - Indian Rupee</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-md-1 d-flex align-items-center justify-content-center">
+                                    <button id="swap-currencies" class="btn btn-outline-secondary mt-4">
+                                        <i class="fas fa-exchange-alt"></i>
+                                    </button>
+                                </div>
+                                
+                                <div class="col-md-3">
+                                    <label class="form-label">To</label>
+                                    <select id="to-currency" class="form-select">
+                                        <option value="EUR">EUR - Euro</option>
+                                        <option value="USD">USD - US Dollar</option>
+                                        <option value="GBP">GBP - British Pound</option>
+                                        <option value="JPY">JPY - Japanese Yen</option>
+                                        <option value="AUD">AUD - Australian Dollar</option>
+                                        <option value="CAD">CAD - Canadian Dollar</option>
+                                        <option value="CHF">CHF - Swiss Franc</option>
+                                        <option value="CNY">CNY - Chinese Yuan</option>
+                                        <option value="INR">INR - Indian Rupee</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="col-12 text-center mt-3">
+                                    <button id="convert-btn" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-exchange-alt me-2"></i>
+                                        Convert
+                                    </button>
+                                </div>
+                                
+                                <div id="result" class="col-12 mt-4 d-none">
+                                    <div class="alert alert-success">
+                                        <div class="conversion-result text-center">
+                                            <div class="amount-display h3 mb-2">
+                                                <span id="from-amount">1</span> 
+                                                <span id="from-currency-display">USD</span> = 
+                                                <span id="to-amount">0.92</span> 
+                                                <span id="to-currency-display">EUR</span>
+                                            </div>
+                                            <div class="exchange-rate text-muted">
+                                                Exchange Rate: 1 <span id="rate-from">USD</span> = 
+                                                <span id="rate-value">0.92</span> <span id="rate-to">EUR</span>
+                                            </div>
+                                            <div class="last-updated text-muted small mt-2">
+                                                Last updated: <span id="last-updated">Just now</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h4><i class="fas fa-info-circle me-2"></i>About This API</h4>
+                            <p>
+                                This Currency Exchange Rate API provides real-time currency conversion and historical exchange rate data.
+                                It's built with Python, Flask, and integrates with ExchangeRate-API for accurate and up-to-date rates.
+                            </p>
+                            
+                            <h5 class="mt-4"><i class="fas fa-star me-2"></i>Features</h5>
+                            <ul>
+                                <li>Real-time exchange rates</li>
+                                <li>Historical rate tracking</li>
+                                <li>Support for multiple global currencies</li>
+                                <li>Built-in caching for better performance</li>
+                            </ul>
+                            
+                            <div class="alert alert-warning mt-4">
+                                <i class="fas fa-exclamation-triangle me-2"></i>
+                                <strong>Note:</strong> This is a demo application. For production use, please ensure you have a valid API key from ExchangeRate-API.
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-footer text-center text-muted">
+                        <small>© 2025 RSKWORLD.IN - Currency Exchange Rate API</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
